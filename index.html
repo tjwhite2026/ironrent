@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="IronRent — Professional construction equipment rental delivered to your site in Columbus, OH. Excavators, generators, scissor lifts and more." />
+  <meta name="keywords" content="construction equipment rental, tool rental, Columbus OH, excavator rental, generator rental" />
+  <meta property="og:title" content="IronRent — Construction Equipment Rental" />
+  <meta property="og:description" content="Professional-grade construction equipment delivered to your site. Rent by the day, week, or month." />
+  <meta property="og:type" content="website" />
+  <title>IronRent — Construction Equipment Rental</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       TOAST NOTIFICATION
+  ═══════════════════════════════════════ -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ═══════════════════════════════════════
+       CART SIDEBAR OVERLAY
+  ═══════════════════════════════════════ -->
+  <div id="cartOverlay" class="overlay" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <div class="cart-panel">
+      <div class="cp-hdr">
+        <h3>Rental Cart</h3>
+        <button class="close-x" onclick="toggleCart()" aria-label="Close cart">×</button>
+      </div>
+      <div id="cartItems" class="cart-items-list"></div>
+      <div id="cartFooter" class="cart-footer"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       RENTAL MODAL
+  ═══════════════════════════════════════ -->
+  <div id="rentalOverlay" class="mo" role="dialog" aria-modal="true" aria-label="Rent equipment">
+    <div class="modal" id="rentalModal">
+      <button class="close-modal" onclick="closeRM()" aria-label="Close">×</button>
+      <div id="rmc"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       QUOTE SUCCESS MODAL
+  ═══════════════════════════════════════ -->
+  <div id="qsOverlay" class="mo" role="dialog" aria-modal="true">
+    <div class="modal modal--sm" style="text-align:center; padding:2.5rem;">
+      <button class="close-modal" onclick="closeModal('qsOverlay')" aria-label="Close">×</button>
+      <div class="success-icon">✅</div>
+      <h3 class="success-title">Quote Submitted!</h3>
+      <p class="success-body">Our team will reach out within 2 business hours with a detailed quote. Check your email for confirmation.</p>
+      <button class="btn-primary" style="margin-top:1.25rem;" onclick="closeModal('qsOverlay'); showPage('home')">Back to Shop</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════ -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-logo" onclick="showPage('home')" role="button" tabindex="0">
+      ⚙ IRON<span>RENT</span>
+    </div>
+    <button class="nav-hamburger" id="navHamburger" onclick="toggleMobileNav()" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks" role="list">
+      <li><a onclick="showPage('home')" id="nl-home" class="al">Equipment</a></li>
+      <li><a onclick="scrollToHow()">How It Works</a></li>
+      <li><a onclick="showPage('quote')" id="nl-quote">Get a Quote</a></li>
+      <li><a onclick="showPage('emails')" id="nl-emails">Email Templates</a></li>
+      <li><a onclick="showPage('account')" id="nl-account">My Account</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div id="navUserArea">
+        <button class="nav-btn" onclick="showPage('auth')">Sign In</button>
+      </div>
+      <button class="nav-cart" onclick="toggleCart()" aria-label="Open cart">
+        🛒 <span class="cbadge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════
+       PAGE: HOME
+  ═══════════════════════════════════════ -->
+  <div id="page-home" class="page active">
+
+    <!-- Hero -->
+    <section class="hero" aria-label="Hero section">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-eyebrow">Professional Equipment Rental</div>
+          <h1>The Right Tool.<br><em>Every Job.</em></h1>
+          <p class="hero-sub">Professional-grade construction equipment delivered to your site. No maintenance, no storage — just the power you need, when you need it.</p>
+          <div class="hero-cta-row">
+            <button class="btn-primary" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Browse Equipment</button>
+            <button class="btn-ghost" onclick="showPage('quote')">Get a Quote</button>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="stat-num">500+</div>
+              <div class="stat-label">Tools Available</div>
+            </div>
+            <div class="hero-stat">
+              <div class="stat-num">24hr</div>
+              <div class="stat-label">Fast Delivery</div>
+            </div>
+            <div class="hero-stat">
+              <div class="stat-num">12K+</div>
+              <div class="stat-label">Jobs Completed</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="htc featured">
+            <span class="htc-icon">🔨</span>
+            <div class="htc-name">ROTARY HAMMER</div>
+            <div class="htc-price">From $45/day</div>
+          </div>
+          <div class="htc">
+            <span class="htc-icon">⚡</span>
+            <div class="htc-name">GENERATOR 7KW</div>
+            <div class="htc-price">From $89/day</div>
+          </div>
+          <div class="htc">
+            <span class="htc-icon">🏗️</span>
+            <div class="htc-name">SCISSOR LIFT</div>
+            <div class="htc-price">From $220/day</div>
+          </div>
+          <div class="htc">
+            <span class="htc-icon">💨</span>
+            <div class="htc-name">AIR COMPRESSOR</div>
+            <div class="htc-price">From $55/day</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hazard" aria-hidden="true"></div>
+
+    <!-- Trust Strip -->
+    <div class="trust-strip">
+      <div class="trust-inner">
+        <div class="ti-item">
+          <div class="ti-icon" aria-hidden="true">🚚</div>
+          <div class="ti-text"><strong>Free Delivery</strong><span>Orders over $200</span></div>
+        </div>
+        <div class="ti-item">
+          <div class="ti-icon" aria-hidden="true">🛡️</div>
+          <div class="ti-text"><strong>Damage Protection</strong><span>Included on all rentals</span></div>
+        </div>
+        <div class="ti-item">
+          <div class="ti-icon" aria-hidden="true">🔧</div>
+          <div class="ti-text"><strong>Pre-Inspected</strong><span>Every rental, every time</span></div>
+        </div>
+        <div class="ti-item">
+          <div class="ti-icon" aria-hidden="true">📞</div>
+          <div class="ti-text"><strong>24/7 Support</strong><span>Expert help on-call</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search & Filter Bar -->
+    <div class="search-bar-section" role="search">
+      <div class="search-inner">
+        <div class="sw">
+          <label for="searchInput" class="sr-only">Search equipment</label>
+          <input type="text" id="searchInput" placeholder="Search — excavator, mixer, scaffold..." onkeyup="filterProds()" />
+          <button onclick="filterProds()" aria-label="Search">Search</button>
+        </div>
+        <label for="priceFilter" class="sr-only">Filter by price</label>
+        <select id="priceFilter" class="filter-select" onchange="filterProds()">
+          <option value="">All Prices</option>
+          <option value="low">Under $75/day</option>
+          <option value="mid">$75–$200/day</option>
+          <option value="high">Over $200/day</option>
+        </select>
+        <label for="sortFilter" class="sr-only">Sort equipment</label>
+        <select id="sortFilter" class="filter-select" onchange="filterProds()">
+          <option value="">Sort By</option>
+          <option value="asc">Price: Low → High</option>
+          <option value="desc">Price: High → Low</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Category Pills -->
+    <div class="cat-section">
+      <div class="cat-inner" id="catPills" role="group" aria-label="Filter by category"></div>
+    </div>
+
+    <!-- Products Grid -->
+    <main class="prod-section" id="catalog">
+      <div class="sec-header">
+        <h2 class="sec-title">Available Equipment</h2>
+        <span class="prod-count-label" id="prodCount"></span>
+      </div>
+      <div class="prod-grid" id="prodGrid" role="list"></div>
+    </main>
+
+    <div class="hazard" aria-hidden="true"></div>
+
+    <!-- How It Works -->
+    <section class="how-section" id="how-section" aria-label="How it works">
+      <div class="how-inner">
+        <div class="sec-eyebrow">Simple Process</div>
+        <h2 class="how-title">Renting Is This Easy</h2>
+        <div class="steps-grid">
+          <div class="step">
+            <div class="step-num" aria-hidden="true">01</div>
+            <h3 class="step-title">Browse &amp; Select</h3>
+            <p class="step-desc">Filter by job type, duration, and budget. Every listing shows real-time availability.</p>
+          </div>
+          <div class="step">
+            <div class="step-num" aria-hidden="true">02</div>
+            <h3 class="step-title">Pick Your Dates</h3>
+            <p class="step-desc">Choose your rental window — daily, weekly, or monthly rates with automatic discounts.</p>
+          </div>
+          <div class="step">
+            <div class="step-num" aria-hidden="true">03</div>
+            <h3 class="step-title">We Deliver</h3>
+            <p class="step-desc">Equipment arrives on-site, fueled and ready. Setup assistance available on request.</p>
+          </div>
+          <div class="step">
+            <div class="step-num" aria-hidden="true">04</div>
+            <h3 class="step-title">We Pick Up</h3>
+            <p class="step-desc">Return is fully handled by us — no hauling, no cleaning, no hassle.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hazard" aria-hidden="true"></div>
+
+    <!-- Weekly Deals Banner -->
+    <div class="feat-banner">
+      <div class="banner-inner">
+        <div class="banner-text">
+          <h2>Weekly Rentals Save You 30%</h2>
+          <p>Book any equipment for 7+ days and get our contractor rate automatically applied at checkout.</p>
+        </div>
+        <div class="banner-actions">
+          <button class="btn-primary" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">View Deals</button>
+          <button class="btn-ghost" onclick="showPage('quote')">Get a Quote</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand-col">
+            <div class="footer-brand">⚙ IRON<span>RENT</span></div>
+            <p class="footer-tagline">Professional construction equipment rental delivered across the Columbus metro area.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Equipment</h4>
+            <ul>
+              <li><a href="#">Earthmoving</a></li>
+              <li><a href="#">Lifting &amp; Access</a></li>
+              <li><a href="#">Concrete</a></li>
+              <li><a href="#">Power Tools</a></li>
+              <li><a href="#">Generators</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Delivery Zones</a></li>
+              <li><a href="#">Contractor Accounts</a></li>
+              <li><a href="#">Safety &amp; Training</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">Damage Policy</a></li>
+              <li><a onclick="showPage('quote')">Get a Quote</a></li>
+              <li><a href="#">Contact Us</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 IronRent LLC. All rights reserved.</span>
+          <span><a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a></span>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /page-home -->
+
+  <!-- ═══════════════════════════════════════
+       PAGE: AUTH
+  ═══════════════════════════════════════ -->
+  <div id="page-auth" class="page">
+    <div class="auth-wrap">
+      <div class="auth-card">
+        <div class="auth-logo">⚙ IRON<span>RENT</span></div>
+        <h1 id="authTitle">Welcome back</h1>
+        <p id="authSub">Sign in to manage rentals and track your equipment.</p>
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab active" id="tabSI" role="tab" aria-selected="true" onclick="switchAuthTab('signin')">Sign In</button>
+          <button class="auth-tab" id="tabSU" role="tab" aria-selected="false" onclick="switchAuthTab('signup')">Create Account</button>
+        </div>
+        <div id="signinForm">
+          <div class="fg">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email" />
+          </div>
+          <div class="fg">
+            <label for="loginPass">Password</label>
+            <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password" />
+          </div>
+          <div class="forgot-row"><a href="#">Forgot password?</a></div>
+          <button class="btn-auth" onclick="doSignIn()">Sign In</button>
+          <div class="divider-or"><span>or</span></div>
+          <button class="btn-auth btn-auth--steel" onclick="doGuestSignIn()">Continue as Guest</button>
+        </div>
+        <div id="signupForm" style="display:none;">
+          <div class="two-col">
+            <div class="fg">
+              <label for="regFirst">First Name</label>
+              <input type="text" id="regFirst" placeholder="Jane" autocomplete="given-name" />
+            </div>
+            <div class="fg">
+              <label for="regLast">Last Name</label>
+              <input type="text" id="regLast" placeholder="Smith" autocomplete="family-name" />
+            </div>
+          </div>
+          <div class="fg">
+            <label for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" placeholder="you@example.com" autocomplete="email" />
+          </div>
+          <div class="fg">
+            <label for="regPhone">Phone Number</label>
+            <input type="tel" id="regPhone" placeholder="(614) 555-0100" autocomplete="tel" />
+          </div>
+          <div class="fg">
+            <label for="regPass">Password</label>
+            <input type="password" id="regPass" placeholder="Min. 8 characters" autocomplete="new-password" />
+          </div>
+          <div class="fg">
+            <label for="regCompany">Company (optional)</label>
+            <input type="text" id="regCompany" placeholder="ABC Construction LLC" autocomplete="organization" />
+          </div>
+          <button class="btn-auth" onclick="doSignUp()">Create Account</button>
+        </div>
+      </div>
+    </div>
+  </div><!-- /page-auth -->
+
+  <!-- ═══════════════════════════════════════
+       PAGE: ACCOUNT
+  ═══════════════════════════════════════ -->
+  <div id="page-account" class="page">
+    <div class="account-wrap">
+      <aside class="account-sidebar" aria-label="Account navigation">
+        <div class="acc-avatar" id="accAvatar">JD</div>
+        <div class="acc-name" id="accName">Jane Doe</div>
+        <div class="acc-email" id="accEmail">jane@example.com</div>
+        <ul class="acc-menu" role="list">
+          <li><a onclick="showAccTab('rentals')" id="at-rentals" class="active">My Rentals</a></li>
+          <li><a onclick="showAccTab('profile')" id="at-profile">Profile</a></li>
+          <li><a onclick="showAccTab('addresses')" id="at-addresses">Saved Addresses</a></li>
+          <li><a onclick="showAccTab('payments')" id="at-payments">Payment Methods</a></li>
+        </ul>
+        <button class="btn-logout" onclick="doSignOut()">Sign Out</button>
+      </aside>
+      <div class="account-content">
+        <div id="accTabContent"></div>
+      </div>
+    </div>
+  </div><!-- /page-account -->
+
+  <!-- ═══════════════════════════════════════
+       PAGE: QUOTE
+  ═══════════════════════════════════════ -->
+  <div id="page-quote" class="page">
+    <div class="quote-wrap">
+      <h1>Request a Quote</h1>
+      <p class="page-sub">Need bulk equipment, long-term rental, or custom scheduling? Our team responds within 2 hours.</p>
+      <div class="quote-card">
+        <div class="quote-section-title">Contact Information</div>
+        <div class="two-col">
+          <div class="fg"><label for="qFirst">First Name</label><input type="text" id="qFirst" placeholder="Jane" /></div>
+          <div class="fg"><label for="qLast">Last Name</label><input type="text" id="qLast" placeholder="Smith" /></div>
+          <div class="fg"><label for="qEmail">Email</label><input type="email" id="qEmail" placeholder="jane@example.com" /></div>
+          <div class="fg"><label for="qPhone">Phone</label><input type="tel" id="qPhone" placeholder="(614) 555-0100" /></div>
+        </div>
+        <div class="fg"><label for="qCompany">Company (optional)</label><input type="text" id="qCompany" placeholder="ABC Construction LLC" /></div>
+        <div class="quote-section-title">Project Details</div>
+        <div class="fg"><label for="qSite">Site Address</label><input type="text" id="qSite" placeholder="123 Build Ave, Columbus OH 43215" /></div>
+        <div class="two-col">
+          <div class="fg"><label for="qStart">Project Start Date</label><input type="date" id="qStart" /></div>
+          <div class="fg">
+            <label for="qDuration">Estimated Duration</label>
+            <select id="qDuration">
+              <option value="">Select duration...</option>
+              <option>1 week</option>
+              <option>2 weeks</option>
+              <option>1 month</option>
+              <option>2–3 months</option>
+              <option>3+ months</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg"><label for="qEquip">Equipment Needed</label><textarea id="qEquip" rows="3" placeholder="e.g. 1× Skid Steer, 2× Generators, Scaffolding sets..."></textarea></div>
+        <div class="fg"><label for="qNotes">Additional Notes</label><textarea id="qNotes" rows="2" placeholder="Budget range, access restrictions, special requirements..."></textarea></div>
+        <div class="checkbox-row">
+          <label class="checkbox-label"><input type="checkbox" id="qIns" /> Include damage protection plan</label>
+          <label class="checkbox-label"><input type="checkbox" id="qDel" checked /> Include delivery &amp; pickup</label>
+        </div>
+        <button class="quote-submit" onclick="submitQuote()">Submit Quote Request</button>
+      </div>
+    </div>
+  </div><!-- /page-quote -->
+
+  <!-- ═══════════════════════════════════════
+       PAGE: CHECKOUT
+  ═══════════════════════════════════════ -->
+  <div id="page-checkout" class="page">
+    <div class="checkout-wrap">
+      <h1>Secure Checkout</h1>
+      <div class="checkout-layout">
+        <div class="checkout-left">
+          <div class="checkout-card">
+            <h2>Delivery Information</h2>
+            <div class="two-col">
+              <div class="fg"><label for="ckFirst">First Name</label><input type="text" id="ckFirst" placeholder="Jane" /></div>
+              <div class="fg"><label for="ckLast">Last Name</label><input type="text" id="ckLast" placeholder="Smith" /></div>
+            </div>
+            <div class="fg"><label for="ckEmail">Email Address</label><input type="email" id="ckEmail" placeholder="jane@example.com" /></div>
+            <div class="fg"><label for="ckPhone">Phone Number</label><input type="tel" id="ckPhone" placeholder="(614) 555-0100" /></div>
+            <div class="fg"><label for="ckAddr">Delivery Address</label><input type="text" id="ckAddr" placeholder="123 Build Ave, Columbus OH 43215" /></div>
+            <div class="fg"><label for="ckNotes">Site Access Notes (optional)</label><input type="text" id="ckNotes" placeholder="Gate code, on-site contact..." /></div>
+          </div>
+          <div class="checkout-card">
+            <h2>Payment Details</h2>
+            <div class="stripe-badge">
+              <span class="lock-icon">🔒</span> Powered by Stripe — 256-bit SSL encrypted
+            </div>
+            <div class="fg">
+              <label for="cardNum">Card Number</label>
+              <div class="card-input-wrap">
+                <input type="text" id="cardNum" class="card-field" placeholder="1234 5678 9012 3456" maxlength="19" oninput="fmtCard(this)" autocomplete="cc-number" />
+                <span id="cardBrand" class="card-brand-icon"></span>
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="fg"><label for="cardExp">Expiration</label><input type="text" id="cardExp" class="card-field" placeholder="MM / YY" maxlength="7" oninput="fmtExp(this)" autocomplete="cc-exp" /></div>
+              <div class="fg"><label for="cardCvv">CVV</label><input type="text" id="cardCvv" class="card-field" placeholder="•••" maxlength="4" autocomplete="cc-csc" /></div>
+            </div>
+            <div class="fg"><label for="cardName">Name on Card</label><input type="text" id="cardName" class="card-field" placeholder="Jane Smith" autocomplete="cc-name" /></div>
+            <div class="security-row">
+              <span class="sec-item">🔐 SSL Secure</span>
+              <span class="sec-item">💳 Visa / MC / Amex</span>
+              <span class="sec-item">🛡️ Fraud Protection</span>
+            </div>
+          </div>
+          <div class="checkout-card">
+            <h2>Damage Protection</h2>
+            <label class="protection-label">
+              <input type="checkbox" id="dpCheck" checked onchange="buildOrderSummary()" />
+              <div>
+                <div class="protection-title">Add Damage Protection Plan — <span class="price-highlight">$12/day</span></div>
+                <div class="protection-desc">Covers accidental damage, theft, and on-site breakdown. No deductible for covered incidents.</div>
+              </div>
+            </label>
+          </div>
+        </div>
+        <aside class="checkout-right">
+          <div class="checkout-card order-summary-card">
+            <h2>Order Summary</h2>
+            <div class="promo-row">
+              <input type="text" id="promoCode" placeholder="Promo code" aria-label="Promo code" />
+              <button onclick="applyPromo()">Apply</button>
+            </div>
+            <div id="promoMsg"></div>
+            <div id="orderLines"></div>
+            <div class="order-total-row"><span>Total Due</span><span id="orderTotal">$0</span></div>
+            <button class="btn-pay" onclick="doCheckout()">🔒 Pay Now</button>
+            <p class="checkout-terms">By placing your order you agree to our <a href="#">Rental Terms</a>.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div><!-- /page-checkout -->
+
+  <!-- ═══════════════════════════════════════
+       PAGE: ORDER SUCCESS
+  ═══════════════════════════════════════ -->
+  <div id="page-success" class="page">
+    <div class="success-wrap">
+      <div class="success-icon-lg">✅</div>
+      <h1>Order Confirmed!</h1>
+      <p>Your rental has been booked. A confirmation email has been sent to <strong id="successEmail">jane@example.com</strong></p>
+      <div class="success-details">
+        <div class="success-details-label">ORDER DETAILS</div>
+        <div id="successItems"></div>
+        <div class="success-total-row"><span>Total Charged</span><span id="successTotal"></span></div>
+      </div>
+      <div class="delivery-notice">
+        <div class="delivery-notice-title">🚚 Delivery Scheduled</div>
+        <div>Your equipment will arrive by <strong id="successDelivery">tomorrow morning</strong>. We'll text you 30 minutes before arrival.</div>
+      </div>
+      <div class="success-actions">
+        <button class="btn-primary" onclick="showPage('home'); cart = []; updateBadge();">Continue Shopping</button>
+        <button class="btn-secondary" onclick="showPage('account'); showAccTab('rentals');">View My Rentals</button>
+      </div>
+    </div>
+  </div><!-- /page-success -->
+
+  <!-- ═══════════════════════════════════════
+       PAGE: EMAIL TEMPLATES
+  ═══════════════════════════════════════ -->
+  <div id="page-emails" class="page">
+    <div class="email-wrap">
+      <h1>Email Confirmation Templates</h1>
+      <p class="page-sub">Transactional emails sent automatically to customers. Preview each template below.</p>
+      <div class="email-tabs" role="tablist">
+        <button class="etab active" role="tab" onclick="showEmailTab('confirm', this)">Booking Confirmation</button>
+        <button class="etab" role="tab" onclick="showEmailTab('reminder', this)">Delivery Reminder</button>
+        <button class="etab" role="tab" onclick="showEmailTab('return', this)">Return Reminder</button>
+        <button class="etab" role="tab" onclick="showEmailTab('receipt', this)">Payment Receipt</button>
+      </div>
+      <div class="email-preview-shell">
+        <div class="ep-toolbar" aria-hidden="true">
+          <div class="ep-dot ep-dot--red"></div>
+          <div class="ep-dot ep-dot--yellow"></div>
+          <div class="ep-dot ep-dot--green"></div>
+          <span>Email Preview — IronRent Transactional Mail</span>
+        </div>
+        <div class="ep-body">
+          <div id="emailContent"></div>
+        </div>
+      </div>
+      <div class="email-actions">
+        <button class="btn-primary" onclick="showToast('Template HTML copied to clipboard!')">Copy HTML</button>
+        <button class="btn-secondary" onclick="showToast('Downloading template...')">Download Template</button>
+        <button class="btn-secondary" onclick="showToast('Test email sent to your address!')">Send Test Email</button>
+      </div>
+    </div>
+  </div><!-- /page-emails -->
+
+  <script src="script.js"></script>
+</body>
+</html>
